@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.AI" Version="10.3.0" />
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.3.0" />
+    <PackageReference Include="OllamaSharp" Version="5.4.18" />
+    <PackageReference Include="OpenAI" Version="2.8.0" />
+    <PackageReference Include="Scalar.AspNetCore" Version="2.12.49" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EstudaAI.Common\EstudaAI.Common.csproj" />
+  </ItemGroup>
+
+</Project>

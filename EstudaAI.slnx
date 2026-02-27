@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EstudaAI.API/EstudaAI.API.csproj" />
+  <Project Path="EstudaAI.Common/EstudaAI.Common.csproj" />
+</Solution>
