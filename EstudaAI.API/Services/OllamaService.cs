@@ -29,7 +29,15 @@ namespace EstudaAI.API.Services
                 Model = _model,
                 Prompt = prompt,
                 Stream = false,
-                Format = "json"
+                Format = "json",
+                Think = false,
+                KeepAlive = "30m",
+                Options = new RequestOptions
+                {
+                    Temperature = 0.2f,
+                    NumCtx = 4096,
+                    NumPredict = 2048
+                }
             };
 
             var sb = new StringBuilder();
@@ -60,47 +68,35 @@ namespace EstudaAI.API.Services
             return result;
         }
 
-        private string BuildPrompt(OllamaRequestDto dto)
+        private static string BuildPrompt(OllamaRequestDto dto)
         {
-            var vestibular = dto.Vestibular;
-            var tema = dto.Tema;
-
             return $$"""
-Você é uma plataforma de estudos para vestibular.
+        Você é um especialista em questões de vestibular.
 
-Vestibular: "{{vestibular}}"
-Tema de estudo: "{{tema}}"
+        Vestibular: {{dto.Vestibular}}
+        Tema: {{dto.Tema}}
 
-Tarefa:
-- Gere 2 perguntas de múltipla escolha sobre o tema informado.
-- Gere 1 pergunta real que já caiu no vestibular "{{vestibular}}", relacionada ao tema.
-- As perguntas devem ter 5 alternativas.
-- Apenas UMA alternativa correta.
-- Informe corretamente qual alternativa é a correta.
-- Seja rigoroso com o conteúdo (nível vestibular).
+        Gere 4 questões de múltipla escolha:
+        - 3 questões inéditas.
+        - 1 questão real do vestibular informado.
+        - 5 alternativas por questão.
+        - Apenas uma alternativa correta.
+        - Nível de dificuldade compatível com o vestibular.
 
-Formato de resposta:
-Retorne EXCLUSIVAMENTE um JSON válido no seguinte formato:
+        Responda exclusivamente em JSON:
 
-{
-  "perguntas": [
-    {
-      "enunciado": "texto da pergunta",
-      "alternativas": [
-        "alternativa A",
-        "alternativa B",
-        "alternativa C",
-        "alternativa D",
-        "alternativa E"
-      ],
-      "respostaCorreta": 0
-    }
-  ]
-}
+        {
+          "perguntas": [
+            {
+              "enunciado": "",
+              "alternativas": ["", "", "", "", ""],
+              "respostaCorreta": 0
+            }
+          ]
+        }
 
-NÃO escreva explicações fora do JSON.
-NÃO use markdown.
-""";
+        respostaCorreta representa o índice da alternativa correta (0 a 4).
+        """;
         }
 
         private static string? ExtractJson(string text)

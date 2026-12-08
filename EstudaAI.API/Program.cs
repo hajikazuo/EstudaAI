@@ -3,7 +3,6 @@ using EstudaAI.API.Services;
 using EstudaAI.API.Services.Interfaces;
 using Microsoft.Extensions.Options;
 using OllamaSharp;
-using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,7 +26,10 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference();
+    app.MapSwaggerUI("swagger", options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "EstudaAI API v1");
+    });
 }
 
 app.UseHttpsRedirection();
