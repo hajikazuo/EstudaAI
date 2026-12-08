@@ -1,4 +1,4 @@
-﻿using EstudaAI.Common.DTOs;
+﻿using EstudaAI.API.DTOs;
 
 namespace EstudaAI.API.Services.Interfaces
 {

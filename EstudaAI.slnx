@@ -1,4 +1,7 @@
 <Solution>
   <Project Path="EstudaAI.API/EstudaAI.API.csproj" />
-  <Project Path="EstudaAI.Common/EstudaAI.Common.csproj" />
+  <Project Path="EstudaAI.React/estudaai.react.esproj">
+    <Build />
+    <Deploy />
+  </Project>
 </Solution>

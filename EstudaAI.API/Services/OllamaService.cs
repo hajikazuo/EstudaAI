@@ -1,6 +1,6 @@
 ﻿using EstudaAI.API.Configurations;
+using EstudaAI.API.DTOs;
 using EstudaAI.API.Services.Interfaces;
-using EstudaAI.Common.DTOs;
 using Microsoft.Extensions.Options;
 using OllamaSharp;
 using OllamaSharp.Models;

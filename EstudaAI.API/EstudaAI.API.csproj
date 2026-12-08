@@ -15,8 +15,4 @@
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\EstudaAI.Common\EstudaAI.Common.csproj" />
-  </ItemGroup>
-
 </Project>

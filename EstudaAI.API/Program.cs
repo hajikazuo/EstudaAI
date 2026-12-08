@@ -20,6 +20,17 @@ builder.Services.AddHttpClient<IOllamaApiClient, OllamaApiClient>(
 
 builder.Services.AddOpenApi();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("EstudaAIPolicy", builder =>
+    {
+        builder.WithOrigins("http://localhost:57034")
+               .AllowAnyHeader()
+               .AllowAnyMethod()
+               .AllowCredentials();
+    });
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -31,6 +42,8 @@ if (app.Environment.IsDevelopment())
         options.SwaggerEndpoint("/openapi/v1.json", "EstudaAI API v1");
     });
 }
+
+app.UseCors("EstudaAIPolicy");
 
 app.UseHttpsRedirection();
 

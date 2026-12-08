@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace EstudaAI.Common.DTOs
+namespace EstudaAI.API.DTOs
 {
     public class OllamaRequestDto
     {

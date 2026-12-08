@@ -1,5 +1,5 @@
-﻿using EstudaAI.API.Services.Interfaces;
-using EstudaAI.Common.DTOs;
+﻿using EstudaAI.API.DTOs;
+using EstudaAI.API.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EstudaAI.API.Controllers
